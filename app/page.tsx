@@ -2,8 +2,8 @@
 import { useState } from 'react'
 
 const demoTargets = [
-  { label: 'Hemant Demo', phone: '+917738705798' },
-  { label: 'Test Number', phone: '+919321572497' },
+  { label: 'Hemant Demo', phone: process.env.NEXT_PUBLIC_DEMO_PHONE_1 || '+917738705798' },
+  { label: 'Test Number', phone: process.env.NEXT_PUBLIC_DEMO_PHONE_2 || '+919321572497' },
 ]
 
 export default function Dashboard() {
