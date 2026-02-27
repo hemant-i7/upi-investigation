@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model InvestigationCase {
+  id               String   @id @default(uuid())
+  txn_id           String   @unique
+  customer_name    String
+  customer_phone   String
+  amount           Float
+  merchant_name    String
+  status           String   @default("PENDING")
+  voice_response   String?
+  voice_confidence Float?
+  voice_notes      String?
+  voice_transcript Json?
+  createdAt        DateTime @default(now())
+}
